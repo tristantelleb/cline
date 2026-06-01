@@ -86,6 +86,11 @@ export function getConfiguredProviders(
 		configured.push("requesty")
 	}
 
+	// Eden AI - requires API key
+	if (apiConfiguration.edenaiApiKey) {
+		configured.push("edenai")
+	}
+
 	// Fireworks - requires API key
 	if (apiConfiguration.fireworksApiKey) {
 		configured.push("fireworks")

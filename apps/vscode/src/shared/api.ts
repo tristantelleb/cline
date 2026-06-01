@@ -14,6 +14,7 @@ export type ApiProvider =
 	| "openai-native"
 	| "openai-codex"
 	| "requesty"
+	| "edenai"
 	| "together"
 	| "deepseek"
 	| "qwen"
@@ -4272,6 +4273,20 @@ export const requestyDefaultModelInfo: ModelInfo = {
 	cacheWritesPrice: 3.75,
 	cacheReadsPrice: 0.3,
 	description: "Anthropic's most intelligent model. Highest level of intelligence and capability.",
+}
+
+// Eden AI
+// Eden AI is an OpenAI-compatible multi-provider gateway. Models are fetched dynamically
+// from /v3/models, so these are only fallback defaults until a model is selected.
+export const edenaiDefaultModelId = "openai/gpt-4o"
+export const edenaiDefaultModelInfo: ModelInfo = {
+	maxTokens: 8192,
+	contextWindow: 128_000,
+	supportsImages: true,
+	supportsPromptCache: false,
+	inputPrice: 2.5,
+	outputPrice: 10.0,
+	description: "Eden AI routes to 600+ models across providers through a single OpenAI-compatible API.",
 }
 
 // SAP AI Core

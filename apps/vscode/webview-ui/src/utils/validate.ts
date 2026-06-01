@@ -90,6 +90,11 @@ export function validateApiConfiguration(currentMode: Mode, apiConfiguration?: A
 					return "You must provide a valid API key or choose a different provider."
 				}
 				break
+			case "edenai":
+				if (!apiConfiguration.edenaiApiKey) {
+					return "You must provide a valid API key or choose a different provider."
+				}
+				break
 			case "fireworks":
 				if (!apiConfiguration.fireworksApiKey) {
 					return "You must provide a valid API key or choose a different provider."

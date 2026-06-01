@@ -14,6 +14,7 @@ import { ClineHandler } from "./providers/cline"
 import { DeepSeekHandler } from "./providers/deepseek"
 import { DifyHandler } from "./providers/dify"
 import { DoubaoHandler } from "./providers/doubao"
+import { EdenAiHandler } from "./providers/edenai"
 import { FireworksHandler } from "./providers/fireworks"
 import { GeminiHandler } from "./providers/gemini"
 import { GroqHandler } from "./providers/groq"
@@ -210,6 +211,15 @@ function createHandlerForProvider(
 					mode === "plan" ? options.planModeThinkingBudgetTokens : options.actModeThinkingBudgetTokens,
 				requestyModelId: mode === "plan" ? options.planModeRequestyModelId : options.actModeRequestyModelId,
 				requestyModelInfo: mode === "plan" ? options.planModeRequestyModelInfo : options.actModeRequestyModelInfo,
+			})
+		case "edenai":
+			return new EdenAiHandler({
+				onRetryAttempt: options.onRetryAttempt,
+				edenaiBaseUrl: options.edenaiBaseUrl,
+				edenaiApiKey: options.edenaiApiKey,
+				reasoningEffort: mode === "plan" ? options.planModeReasoningEffort : options.actModeReasoningEffort,
+				edenaiModelId: mode === "plan" ? options.planModeEdenaiModelId : options.actModeEdenaiModelId,
+				edenaiModelInfo: mode === "plan" ? options.planModeEdenaiModelInfo : options.actModeEdenaiModelInfo,
 			})
 		case "fireworks":
 			return new FireworksHandler({

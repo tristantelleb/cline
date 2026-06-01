@@ -20,6 +20,8 @@ import {
 	groqModels,
 	type ModelInfo,
 	openRouterDefaultModelId,
+	edenaiDefaultModelId,
+	edenaiDefaultModelInfo,
 	openRouterDefaultModelInfo,
 	requestyDefaultModelId,
 	requestyDefaultModelInfo,
@@ -39,6 +41,7 @@ export interface ExtensionStateContextType extends ExtensionState {
 	liteLlmModels: Record<string, ModelInfo>
 	openAiModels: string[]
 	requestyModels: Record<string, ModelInfo>
+	edenaiModels: Record<string, ModelInfo>
 	groqModels: Record<string, ModelInfo>
 	basetenModels: Record<string, ModelInfo>
 	huggingFaceModels: Record<string, ModelInfo>
@@ -67,6 +70,7 @@ export interface ExtensionStateContextType extends ExtensionState {
 	setShouldShowAnnouncement: (value: boolean) => void
 	setMcpServers: (value: McpServer[]) => void
 	setRequestyModels: (value: Record<string, ModelInfo>) => void
+	setEdenaiModels: (value: Record<string, ModelInfo>) => void
 	setGroqModels: (value: Record<string, ModelInfo>) => void
 	setBasetenModels: (value: Record<string, ModelInfo>) => void
 	setHuggingFaceModels: (value: Record<string, ModelInfo>) => void
@@ -310,6 +314,9 @@ export const ExtensionStateContextProvider: React.FC<{
 	const [openAiModels, _setOpenAiModels] = useState<string[]>([])
 	const [requestyModels, setRequestyModels] = useState<Record<string, ModelInfo>>({
 		[requestyDefaultModelId]: requestyDefaultModelInfo,
+	})
+	const [edenaiModels, setEdenaiModels] = useState<Record<string, ModelInfo>>({
+		[edenaiDefaultModelId]: edenaiDefaultModelInfo,
 	})
 	const [groqModelsState, setGroqModels] = useState<Record<string, ModelInfo>>({
 		[groqDefaultModelId]: groqModels[groqDefaultModelId],
@@ -795,6 +802,7 @@ export const ExtensionStateContextProvider: React.FC<{
 		liteLlmModels,
 		openAiModels,
 		requestyModels,
+		edenaiModels,
 		groqModels: groqModelsState,
 		basetenModels: basetenModelsState,
 		huggingFaceModels,
@@ -848,6 +856,7 @@ export const ExtensionStateContextProvider: React.FC<{
 			})),
 		setMcpServers,
 		setRequestyModels,
+		setEdenaiModels,
 		setGroqModels,
 		setBasetenModels,
 		setHuggingFaceModels,

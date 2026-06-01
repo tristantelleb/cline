@@ -89,6 +89,10 @@
 			"label": "Requesty"
 		},
 		{
+			"value": "edenai",
+			"label": "Eden AI"
+		},
+		{
 			"value": "fireworks",
 			"label": "Fireworks AI"
 		},

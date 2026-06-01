@@ -264,6 +264,8 @@ function convertApiProviderToProto(provider: string | undefined): ProtoApiProvid
 			return ProtoApiProvider.OPENAI_NATIVE
 		case "requesty":
 			return ProtoApiProvider.REQUESTY
+		case "edenai":
+			return ProtoApiProvider.EDENAI
 		case "together":
 			return ProtoApiProvider.TOGETHER
 		case "deepseek":
@@ -356,6 +358,8 @@ export function convertProtoToApiProvider(provider: ProtoApiProvider): ApiProvid
 			return "openai-native"
 		case ProtoApiProvider.REQUESTY:
 			return "requesty"
+		case ProtoApiProvider.EDENAI:
+			return "edenai"
 		case ProtoApiProvider.TOGETHER:
 			return "together"
 		case ProtoApiProvider.DEEPSEEK:
@@ -466,7 +470,9 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		openAiNativeApiKey: config.openAiNativeApiKey,
 		deepSeekApiKey: config.deepSeekApiKey,
 		requestyApiKey: config.requestyApiKey,
+		edenaiApiKey: config.edenaiApiKey,
 		requestyBaseUrl: config.requestyBaseUrl,
+		edenaiBaseUrl: config.edenaiBaseUrl,
 		togetherApiKey: config.togetherApiKey,
 		fireworksApiKey: config.fireworksApiKey,
 		fireworksModelMaxCompletionTokens: config.fireworksModelMaxCompletionTokens,
@@ -535,7 +541,9 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		planModeLiteLlmModelId: config.planModeLiteLlmModelId,
 		planModeLiteLlmModelInfo: convertLiteLLMModelInfoToProto(config.planModeLiteLlmModelInfo),
 		planModeRequestyModelId: config.planModeRequestyModelId,
+		planModeEdenaiModelId: config.planModeEdenaiModelId,
 		planModeRequestyModelInfo: convertModelInfoToProtoOpenRouter(config.planModeRequestyModelInfo),
+		planModeEdenaiModelInfo: convertModelInfoToProtoOpenRouter(config.planModeEdenaiModelInfo),
 		planModeTogetherModelId: config.planModeTogetherModelId,
 		planModeFireworksModelId: config.planModeFireworksModelId,
 		planModeGroqModelId: config.planModeGroqModelId,
@@ -579,7 +587,9 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		actModeLiteLlmModelId: config.actModeLiteLlmModelId,
 		actModeLiteLlmModelInfo: convertLiteLLMModelInfoToProto(config.actModeLiteLlmModelInfo),
 		actModeRequestyModelId: config.actModeRequestyModelId,
+		actModeEdenaiModelId: config.actModeEdenaiModelId,
 		actModeRequestyModelInfo: convertModelInfoToProtoOpenRouter(config.actModeRequestyModelInfo),
+		actModeEdenaiModelInfo: convertModelInfoToProtoOpenRouter(config.actModeEdenaiModelInfo),
 		actModeTogetherModelId: config.actModeTogetherModelId,
 		actModeFireworksModelId: config.actModeFireworksModelId,
 		actModeGroqModelId: config.actModeGroqModelId,
@@ -646,7 +656,9 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		openAiNativeApiKey: protoConfig.openAiNativeApiKey,
 		deepSeekApiKey: protoConfig.deepSeekApiKey,
 		requestyApiKey: protoConfig.requestyApiKey,
+		edenaiApiKey: protoConfig.edenaiApiKey,
 		requestyBaseUrl: protoConfig.requestyBaseUrl,
+		edenaiBaseUrl: protoConfig.edenaiBaseUrl,
 		togetherApiKey: protoConfig.togetherApiKey,
 		fireworksApiKey: protoConfig.fireworksApiKey,
 		fireworksModelMaxCompletionTokens: protoConfig.fireworksModelMaxCompletionTokens,
@@ -718,7 +730,9 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		planModeLiteLlmModelId: protoConfig.planModeLiteLlmModelId,
 		planModeLiteLlmModelInfo: convertProtoToLiteLLMModelInfo(protoConfig.planModeLiteLlmModelInfo),
 		planModeRequestyModelId: protoConfig.planModeRequestyModelId,
+		planModeEdenaiModelId: protoConfig.planModeEdenaiModelId,
 		planModeRequestyModelInfo: convertProtoToModelInfo(protoConfig.planModeRequestyModelInfo),
+		planModeEdenaiModelInfo: convertProtoToModelInfo(protoConfig.planModeEdenaiModelInfo),
 		planModeTogetherModelId: protoConfig.planModeTogetherModelId,
 		planModeFireworksModelId: protoConfig.planModeFireworksModelId,
 		planModeGroqModelId: protoConfig.planModeGroqModelId,
@@ -763,7 +777,9 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		actModeLiteLlmModelId: protoConfig.actModeLiteLlmModelId,
 		actModeLiteLlmModelInfo: convertProtoToLiteLLMModelInfo(protoConfig.actModeLiteLlmModelInfo),
 		actModeRequestyModelId: protoConfig.actModeRequestyModelId,
+		actModeEdenaiModelId: protoConfig.actModeEdenaiModelId,
 		actModeRequestyModelInfo: convertProtoToModelInfo(protoConfig.actModeRequestyModelInfo),
+		actModeEdenaiModelInfo: convertProtoToModelInfo(protoConfig.actModeEdenaiModelInfo),
 		actModeTogetherModelId: protoConfig.actModeTogetherModelId,
 		actModeFireworksModelId: protoConfig.actModeFireworksModelId,
 		actModeGroqModelId: protoConfig.actModeGroqModelId,

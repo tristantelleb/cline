@@ -59,6 +59,8 @@ import {
 	qwenCodeModels,
 	requestyDefaultModelId,
 	requestyDefaultModelInfo,
+	edenaiDefaultModelId,
+	edenaiDefaultModelInfo,
 	sambanovaDefaultModelId,
 	sambanovaModels,
 	sapAiCoreDefaultModelId,
@@ -154,6 +156,7 @@ export function getModelsForProvider(
 		case "lmstudio":
 		case "vscode-lm":
 		case "requesty":
+		case "edenai":
 		case "hicap":
 		case "dify":
 		case "vercel-ai-gateway":
@@ -272,6 +275,16 @@ export function normalizeApiConfiguration(
 				selectedProvider: provider,
 				selectedModelId: requestyModelId || requestyDefaultModelId,
 				selectedModelInfo: requestyModelInfo || requestyDefaultModelInfo,
+			}
+		case "edenai":
+			const edenaiModelId =
+				currentMode === "plan" ? apiConfiguration?.planModeEdenaiModelId : apiConfiguration?.actModeEdenaiModelId
+			const edenaiModelInfo =
+				currentMode === "plan" ? apiConfiguration?.planModeEdenaiModelInfo : apiConfiguration?.actModeEdenaiModelInfo
+			return {
+				selectedProvider: provider,
+				selectedModelId: edenaiModelId || edenaiDefaultModelId,
+				selectedModelInfo: edenaiModelInfo || edenaiDefaultModelInfo,
 			}
 		case "cline":
 			const fallbackOpenRouterModelId =
@@ -529,6 +542,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 			ollamaModelId: undefined,
 			liteLlmModelId: undefined,
 			requestyModelId: undefined,
+			edenaiModelId: undefined,
 			openAiModelId: undefined,
 			openRouterModelId: undefined,
 			clineModelId: undefined,
@@ -547,6 +561,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 			openRouterModelInfo: undefined,
 			clineModelInfo: undefined,
 			requestyModelInfo: undefined,
+			edenaiModelInfo: undefined,
 			groqModelInfo: undefined,
 			basetenModelInfo: undefined,
 			huggingFaceModelInfo: undefined,
@@ -590,6 +605,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 		ollamaModelId: mode === "plan" ? apiConfiguration.planModeOllamaModelId : apiConfiguration.actModeOllamaModelId,
 		liteLlmModelId: mode === "plan" ? apiConfiguration.planModeLiteLlmModelId : apiConfiguration.actModeLiteLlmModelId,
 		requestyModelId: mode === "plan" ? apiConfiguration.planModeRequestyModelId : apiConfiguration.actModeRequestyModelId,
+		edenaiModelId: mode === "plan" ? apiConfiguration.planModeEdenaiModelId : apiConfiguration.actModeEdenaiModelId,
 		openAiModelId: mode === "plan" ? apiConfiguration.planModeOpenAiModelId : apiConfiguration.actModeOpenAiModelId,
 		openRouterModelId,
 		clineModelId,
@@ -614,6 +630,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 		clineModelInfo,
 		requestyModelInfo:
 			mode === "plan" ? apiConfiguration.planModeRequestyModelInfo : apiConfiguration.actModeRequestyModelInfo,
+		edenaiModelInfo: mode === "plan" ? apiConfiguration.planModeEdenaiModelInfo : apiConfiguration.actModeEdenaiModelInfo,
 		groqModelInfo: mode === "plan" ? apiConfiguration.planModeGroqModelInfo : apiConfiguration.actModeGroqModelInfo,
 		basetenModelInfo: mode === "plan" ? apiConfiguration.planModeBasetenModelInfo : apiConfiguration.actModeBasetenModelInfo,
 		huggingFaceModelInfo:
@@ -705,6 +722,12 @@ export async function syncModeConfigurations(
 			updates.actModeRequestyModelId = sourceFields.requestyModelId
 			updates.planModeRequestyModelInfo = sourceFields.requestyModelInfo
 			updates.actModeRequestyModelInfo = sourceFields.requestyModelInfo
+			break
+		case "edenai":
+			updates.planModeEdenaiModelId = sourceFields.edenaiModelId
+			updates.actModeEdenaiModelId = sourceFields.edenaiModelId
+			updates.planModeEdenaiModelInfo = sourceFields.edenaiModelInfo
+			updates.actModeEdenaiModelInfo = sourceFields.edenaiModelInfo
 			break
 
 		case "openai":
@@ -905,6 +928,13 @@ export const getProviderInfo = (
 					effectiveMode === "plan" ? apiConfiguration.planModeRequestyModelId : apiConfiguration.actModeRequestyModelId,
 				baseUrl: apiConfiguration.requestyBaseUrl,
 				helpText: "Add your Requesty API key in settings",
+			}
+		case "edenai":
+			return {
+				modelId:
+					effectiveMode === "plan" ? apiConfiguration.planModeEdenaiModelId : apiConfiguration.actModeEdenaiModelId,
+				baseUrl: apiConfiguration.edenaiBaseUrl,
+				helpText: "Add your Eden AI API key in settings",
 			}
 		case "together":
 			return {
