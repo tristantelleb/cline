@@ -61,6 +61,7 @@ import {
 	requestyDefaultModelInfo,
 	edenaiDefaultModelId,
 	edenaiDefaultModelInfo,
+	edenaiEuBaseUrl,
 	sambanovaDefaultModelId,
 	sambanovaModels,
 	sapAiCoreDefaultModelId,
@@ -276,16 +277,21 @@ export function normalizeApiConfiguration(
 				selectedModelId: requestyModelId || requestyDefaultModelId,
 				selectedModelInfo: requestyModelInfo || requestyDefaultModelInfo,
 			}
-		case "edenai":
+		case "edenai": {
 			const edenaiModelId =
 				currentMode === "plan" ? apiConfiguration?.planModeEdenaiModelId : apiConfiguration?.actModeEdenaiModelId
 			const edenaiModelInfo =
 				currentMode === "plan" ? apiConfiguration?.planModeEdenaiModelInfo : apiConfiguration?.actModeEdenaiModelInfo
+			// The global default model (openai/gpt-4o) is not EU-resident, so in EU-only mode
+			// it is neither used as a fallback nor kept if it was the previously stored choice.
+			const isEuOnly = apiConfiguration?.edenaiBaseUrl === edenaiEuBaseUrl
+			const hasValidSelection = !!edenaiModelId && !(isEuOnly && edenaiModelId === edenaiDefaultModelId)
 			return {
 				selectedProvider: provider,
-				selectedModelId: edenaiModelId || edenaiDefaultModelId,
-				selectedModelInfo: edenaiModelInfo || edenaiDefaultModelInfo,
+				selectedModelId: hasValidSelection ? edenaiModelId : isEuOnly ? "" : edenaiDefaultModelId,
+				selectedModelInfo: hasValidSelection ? edenaiModelInfo || edenaiDefaultModelInfo : edenaiDefaultModelInfo,
 			}
+		}
 		case "cline":
 			const fallbackOpenRouterModelId =
 				currentMode === "plan" ? apiConfiguration?.planModeOpenRouterModelId : apiConfiguration?.actModeOpenRouterModelId

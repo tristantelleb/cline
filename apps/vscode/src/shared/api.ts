@@ -4288,6 +4288,10 @@ export const edenaiDefaultModelInfo: ModelInfo = {
 	outputPrice: 10.0,
 	description: "Eden AI routes to 600+ models across providers through a single OpenAI-compatible API.",
 }
+// Global endpoint: returns the full model catalog.
+export const edenaiDefaultBaseUrl = "https://api.edenai.run/v3"
+// EU endpoint: the backend restricts both responses and the /models list to EU-resident models.
+export const edenaiEuBaseUrl = "https://api.eu.edenai.run/v3"
 
 // SAP AI Core
 export type SapAiCoreModelId = keyof typeof sapAiCoreModels

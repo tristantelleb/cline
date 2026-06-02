@@ -1,9 +1,9 @@
+import { edenaiDefaultBaseUrl, edenaiEuBaseUrl } from "@shared/api"
 import { Mode } from "@shared/storage/types"
 import { VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"
 import { useState } from "react"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { ApiKeyField } from "../common/ApiKeyField"
-import { DebouncedTextField } from "../common/DebouncedTextField"
 import EdenAiModelPicker from "../EdenAiModelPicker"
 import { useApiConfigurationHandlers } from "../utils/useApiConfigurationHandlers"
 
@@ -23,7 +23,7 @@ export const EdenAiProvider = ({ showModelOptions, isPopup, currentMode }: EdenA
 	const { apiConfiguration } = useExtensionState()
 	const { handleFieldChange } = useApiConfigurationHandlers()
 
-	const [edenaiEndpointSelected, setEdenaiEndpointSelected] = useState(!!apiConfiguration?.edenaiBaseUrl)
+	const [euModelsOnly, setEuModelsOnly] = useState(apiConfiguration?.edenaiBaseUrl === edenaiEuBaseUrl)
 
 	return (
 		<div style={{ display: "flex", flexDirection: "column" }}>
@@ -31,35 +31,23 @@ export const EdenAiProvider = ({ showModelOptions, isPopup, currentMode }: EdenA
 				initialValue={apiConfiguration?.edenaiApiKey || ""}
 				onChange={(value) => handleFieldChange("edenaiApiKey", value)}
 				providerName="Eden AI"
-				signupUrl="https://app.edenai.run/admin/account/settings"
+				signupUrl="https://app.edenai.run/settings/api-keys"
 			/>
 			<VSCodeCheckbox
-				checked={edenaiEndpointSelected}
+				checked={euModelsOnly}
 				onChange={(e: any) => {
 					const isChecked = e.target.checked === true
-					setEdenaiEndpointSelected(isChecked)
-
-					if (!isChecked) {
-						handleFieldChange("edenaiBaseUrl", undefined)
-					}
+					setEuModelsOnly(isChecked)
+					// Write an explicit URL in both directions. The state layer skips `undefined`
+					// values on update, so clearing to `undefined` would leave the EU URL stored
+					// and keep routing to the EU endpoint.
+					handleFieldChange("edenaiBaseUrl", isChecked ? edenaiEuBaseUrl : edenaiDefaultBaseUrl)
 				}}>
-				Use custom base URL
+				Use EU models only
 			</VSCodeCheckbox>
-			{edenaiEndpointSelected && (
-				<DebouncedTextField
-					initialValue={apiConfiguration?.edenaiBaseUrl ?? ""}
-					onChange={(value) => {
-						if (value.length === 0) {
-							handleFieldChange("edenaiBaseUrl", undefined)
-						} else {
-							handleFieldChange("edenaiBaseUrl", value)
-						}
-					}}
-					placeholder="Default: https://api.edenai.run/v3"
-					style={{ width: "100%", marginBottom: 5 }}
-					type="text"
-				/>
-			)}
+			<p style={{ fontSize: "12px", marginTop: 3, color: "var(--vscode-descriptionForeground)" }}>
+				Routes requests through Eden AI's EU endpoint and limits the model list to EU-resident models.
+			</p>
 			{showModelOptions && <EdenAiModelPicker currentMode={currentMode} isPopup={isPopup} />}
 		</div>
 	)

@@ -1,10 +1,9 @@
-import { edenaiDefaultModelId, edenaiDefaultModelInfo } from "@shared/api"
+import { edenaiDefaultModelId, edenaiDefaultModelInfo, edenaiEuBaseUrl } from "@shared/api"
 import { EmptyRequest } from "@shared/proto/cline/common"
 import { Mode } from "@shared/storage/types"
 import { VSCodeLink, VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 import Fuse from "fuse.js"
 import React, { KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
-import { useMount } from "react-use"
 import styled from "styled-components"
 import { useExtensionState } from "../../context/ExtensionStateContext"
 import { ModelsServiceClient } from "../../services/grpc-client"
@@ -24,7 +23,10 @@ const EdenAiModelPicker: React.FC<EdenAiModelPickerProps> = ({ isPopup, currentM
 	const { apiConfiguration, edenaiModels, setEdenaiModels } = useExtensionState()
 	const { handleModeFieldsChange } = useApiConfigurationHandlers()
 	const modeFields = getModeSpecificFields(apiConfiguration, currentMode)
-	const [searchTerm, setSearchTerm] = useState(modeFields.edenaiModelId || edenaiDefaultModelId)
+	// In EU-only mode the global default model (openai/gpt-4o) is not EU-resident,
+	// so it is excluded from the list and never used as a fallback.
+	const isEuOnly = apiConfiguration?.edenaiBaseUrl === edenaiEuBaseUrl
+	const [searchTerm, setSearchTerm] = useState(modeFields.edenaiModelId || (isEuOnly ? "" : edenaiDefaultModelId))
 	const [isDropdownVisible, setIsDropdownVisible] = useState(false)
 	const [selectedIndex, setSelectedIndex] = useState(-1)
 	const dropdownRef = useRef<HTMLDivElement>(null)
@@ -57,18 +59,30 @@ const EdenAiModelPicker: React.FC<EdenAiModelPickerProps> = ({ isPopup, currentM
 		return normalizeApiConfiguration(apiConfiguration, currentMode)
 	}, [apiConfiguration, currentMode])
 
-	useMount(() => {
+	// Refetch whenever the base URL changes (e.g. toggling "Use EU models only"),
+	// since the EU endpoint returns a different, EU-restricted model list. The global
+	// default model is only injected when not in EU-only mode.
+	useEffect(() => {
 		ModelsServiceClient.refreshEdenAiModels(EmptyRequest.create({}))
 			.then((response) => {
 				setEdenaiModels({
-					[edenaiDefaultModelId]: edenaiDefaultModelInfo,
+					...(isEuOnly ? {} : { [edenaiDefaultModelId]: edenaiDefaultModelInfo }),
 					...response.models,
 				})
 			})
 			.catch((err) => {
 				console.error("Failed to refresh Eden AI models:", err)
 			})
-	})
+	}, [isEuOnly, setEdenaiModels])
+
+	// Reset the search box only when the EU-only toggle flips: turning EU on clears the
+	// now-unavailable default, turning it off restores the default when no model is chosen.
+	// Keyed on isEuOnly alone so that erasing/typing a model (which is stable on isEuOnly)
+	// never overwrites the user's input.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: intentionally reacts only to the region toggle
+	useEffect(() => {
+		setSearchTerm(selectedModelId)
+	}, [isEuOnly])
 
 	useEffect(() => {
 		const handleClickOutside = (event: MouseEvent) => {
